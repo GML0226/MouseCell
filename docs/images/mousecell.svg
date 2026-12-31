@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1248 332" width="1248" height="332" role="img" aria-labelledby="title desc">
+  <title id="title">MouseCell</title>
+  <desc id="desc">Battery monitor for the EWEADN S9 Pro on Windows. A red mouse sits inside a mint 76% battery ring.</desc>
+  <defs>
+    <linearGradient id="night" x2="1" y2=".25">
+      <stop stop-color="#101a2a"/>
+      <stop offset=".55" stop-color="#0b1725"/>
+      <stop offset="1" stop-color="#102632"/>
+    </linearGradient>
+    <radialGradient id="aura">
+      <stop stop-color="#37e6c4" stop-opacity=".22"/>
+      <stop offset=".57" stop-color="#22bca9" stop-opacity=".11"/>
+      <stop offset="1" stop-color="#21a6a5" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="dots" patternUnits="userSpaceOnUse" width="20" height="20">
+      <circle cx="1" cy="1" r="1" fill="#c0eaff" opacity=".12"/>
+    </pattern>
+    <linearGradient id="sweep" x2="1" y2="0">
+      <stop stop-color="#40adc5" stop-opacity="0"/>
+      <stop offset=".35" stop-color="#40d9e8" stop-opacity=".28"/>
+      <stop offset="1" stop-color="#45f9cf" stop-opacity=".04"/>
+    </linearGradient>
+    <linearGradient id="power" x1=".1" y1=".8" x2=".78" y2="0">
+      <stop stop-color="#1bc3b5"/>
+      <stop offset=".5" stop-color="#43ecc4"/>
+      <stop offset="1" stop-color="#a2ffcb"/>
+    </linearGradient>
+    <linearGradient id="chassis" x2=".92" y2=".5">
+      <stop stop-color="#440816"/>
+      <stop offset=".22" stop-color="#d71933"/>
+      <stop offset=".52" stop-color="#fa1533"/>
+      <stop offset=".82" stop-color="#8c0d22"/>
+      <stop offset="1" stop-color="#410812"/>
+    </linearGradient>
+    <radialGradient id="sheen" cx=".29" cy=".13" r=".92">
+      <stop stop-color="#ffa99e" stop-opacity=".68"/>
+      <stop offset=".5" stop-color="#ff637b" stop-opacity=".1"/>
+      <stop offset=".8" stop-color="#4f0011" stop-opacity=".3"/>
+      <stop offset="1" stop-color="#14020c" stop-opacity=".5"/>
+    </radialGradient>
+    <linearGradient id="left" x2=".26" y2="1">
+      <stop stop-color="#b11423"/>
+      <stop offset=".65" stop-color="#fa273c"/>
+      <stop offset="1" stop-color="#ff6060"/>
+    </linearGradient>
+    <linearGradient id="right" x2=".94" y2=".14">
+      <stop stop-color="#3f0610"/>
+      <stop offset=".4" stop-color="#9e0717"/>
+      <stop offset=".83" stop-color="#f32332"/>
+      <stop offset="1" stop-color="#9b0518"/>
+    </linearGradient>
+    <linearGradient id="wheel" x2="1" y2="0">
+      <stop stop-color="#070d13"/>
+      <stop offset=".3" stop-color="#535763"/>
+      <stop offset=".7" stop-color="#272933"/>
+      <stop offset="1" stop-color="#080a0c"/>
+    </linearGradient>
+    <linearGradient id="glass" x2=".6" y2="1">
+      <stop stop-color="#24434c"/>
+      <stop offset="1" stop-color="#10202c"/>
+    </linearGradient>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="8"/>
+    </filter>
+    <path id="body" d="M-47-78Q-47-84-40-87Q0-104 40-87Q47-85 47-78
+      C51-41 43-9 48 29C54 72 36 98 0 99C-36 98-54 72-48 29C-43-9-51-41-47-78Z"/>
+    <path id="arc" d="M0-126A126 126 0 1 1-125.75-7.91"/>
+    <clipPath id="crop"><rect width="1248" height="332" rx="24"/></clipPath>
+  </defs>
+  <g clip-path="url(#crop)">
+    <rect width="1248" height="332" fill="url(#night)"/>
+    <rect width="1248" height="332" fill="url(#dots)"/>
+    <ellipse cx="941" cy="156" rx="490" ry="390" fill="url(#aura)"/>
+    <ellipse cx="100" cy="410" rx="510" ry="270" fill="url(#aura)" opacity=".5"/>
+    <g transform="translate(936 166)" fill="none">
+      <g stroke="url(#sweep)">
+        <circle r="188"/>
+        <circle r="222"/>
+        <circle r="266"/>
+        <circle r="322"/>
+        <circle r="396"/>
+        <circle r="492"/>
+      </g>
+      <circle r="146" stroke="#86e1d6" opacity=".42" stroke-width="5" stroke-dasharray="1.3 7.872"/>
+      <circle r="161" stroke="#a8f9e9" opacity=".12"/>
+      <circle r="126" stroke="#c2fff3" opacity=".12" stroke-width="12"/>
+      <g stroke="url(#power)" stroke-linecap="round">
+        <use href="#arc" filter="url(#glow)" stroke-width="15" opacity=".42"/>
+        <use href="#arc" stroke-width="12"/>
+      </g>
+      <g transform="rotate(22)" stroke-linejoin="round" stroke-linecap="round">
+        <use href="#body" fill="#000710" transform="translate(4 11)" filter="url(#glow)" opacity=".9"/>
+        <use href="#body" fill="url(#chassis)" stroke="#210614" stroke-width="2"/>
+        <use href="#body" fill="url(#sheen)"/>
+        <path d="M-48-28v22m0 8v23" stroke="#050810" stroke-width="4"/>
+        <path d="M-49-28v20m0 10v21" stroke="#cfbdc1" stroke-width="1.5"/>
+        <path d="M-46-82Q-30-91-8-96V-39Q-8-35-2-35H0V-8H-13L-17-5H-35Q-44-5-45-16Z"
+              fill="url(#left)" stroke="#450819" stroke-width="1.3"/>
+        <path d="M46-82Q30-91 8-96V-39Q8-35 2-35H0V-8H13L17-5H35Q44-5 45-16Z"
+              fill="url(#right)" stroke="#420710" stroke-width="1.3"/>
+        <path d="M-45-81Q-30-90-10-94M-45-79L-44-19" stroke="#ffc3b0" stroke-width="1.4" opacity=".7"/>
+        <path d="M11-95Q30-90 44-82" stroke="#fb776c" stroke-width="1.3" opacity=".7"/>
+        <path d="M47 30C52 64 36 93 9 96" stroke="#e65269" stroke-width="1.4" opacity=".62"/>
+        <rect x="-7" y="-75" width="14" height="38" rx="4" fill="#260312"/>
+        <rect x="-6" y="-74" width="12" height="33" rx="4" fill="url(#wheel)" stroke="#0a0c15"/>
+        <path d="M-4-72H4M-5-69H5M-5-66H5M-5-63H5M-5-60H5M-5-57H5M-5-54H5M-5-51H5M-5-48H5M-4-45H4"
+              stroke="#090b12" stroke-width="1.35"/>
+        <path d="M-1.5-83H1.5" stroke="#74ffc8" stroke-width="2"/>
+      </g>
+      <g transform="translate(65 56)">
+        <rect width="142" height="58" rx="29" y="6" fill="#071623" opacity=".7" filter="url(#glow)"/>
+        <rect width="142" height="58" rx="29" fill="url(#glass)" stroke="#77bfb5" stroke-opacity=".55" stroke-width="1.5"/>
+        <g stroke="#70f3c5" stroke-width="2" stroke-linecap="round">
+          <rect x="22" y="20.5" width="29" height="17" rx="4"/>
+          <rect x="25.5" y="24" width="17" height="10" rx="1.5" fill="#70f3c5" stroke="none"/>
+          <path d="M54.5 27v4"/>
+        </g>
+        <text x="64" y="40" fill="#f4fcff" font-family="Segoe UI, Arial, sans-serif" font-size="30" font-weight="700">76%</text>
+      </g>
+    </g>
+    <g font-family="Segoe UI, Arial, sans-serif" text-rendering="geometricPrecision">
+      <g transform="translate(92 80)">
+        <circle r="11" fill="none" stroke="#64efcb" stroke-width="2.7" stroke-dasharray="52 18" stroke-linecap="round" transform="rotate(-90)"/>
+        <rect x="-4" y="-6" width="8" height="12" rx="4" fill="#dcfff5"/>
+        <path d="M0-3V-1" stroke="#142534" stroke-width="1.8" stroke-linecap="round"/>
+      </g>
+      <text x="119" y="87" fill="#85edd4" font-size="20" font-weight="600" letter-spacing="3.5">EWEADN S9 PRO</text>
+      <text x="73" y="198" fill="#f5faff" font-size="110" font-weight="700" letter-spacing="-3.2">Mouse<tspan fill="#67efca">Cell</tspan></text>
+      <text x="81" y="258" fill="#bed0de" font-size="30" letter-spacing=".2">Battery monitor for Windows</text>
+    </g>
+  </g>
+</svg>
