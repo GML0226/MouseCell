@@ -1,0 +1,33 @@
+# Local history, captures, and private configuration
+/.local/
+/charge-check/
+/hub-source-tmp/
+/prototype/
+/assets/S9Pro-red.avif
+.env
+.env.*
+*.log
+*.csv
+!/tests/fixtures/charge.csv
+
+# Build, preview, and packaging outputs
+/build/
+/dist/
+*.exe
+*.dll
+*.o
+*.obj
+*.pdb
+*.res
+*.zip
+*.bmp
+/*.png
+
+# Editor and OS state
+.vs/
+.vscode/
+.idea/
+node_modules/
+Thumbs.db
+Desktop.ini
+.DS_Store
