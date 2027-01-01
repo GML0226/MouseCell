@@ -30,6 +30,8 @@
 
 运行 `.\build\MouseCell.exe --show` 可打开面板，`.\build\MouseCell.exe --quit` 可退出当前实例。程序同一时间只运行一个实例。
 
+在程序的最终存放位置运行 `MouseCell.exe --enable-startup` 或 `MouseCell.exe --disable-startup` 可设置当前用户的登录启动，成功返回 0，失败返回 1。登录快捷方式使用 `--startup`，重复启动时不弹出面板。`-Test` 在临时目录中验证真实快捷方式，模拟注册表操作，不改本机启动项。
+
 ## 充电记录
 
 [charge.csv](../tests/fixtures/charge.csv) 保留两次接线和拔线过程中的 223 条接收器读数。已移除本地时钟、窗口内容和完整 HID 报文。单独回放可执行 `.\build\charge_replay.exe tests/fixtures/charge.csv`。

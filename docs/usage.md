@@ -69,4 +69,4 @@
 
 应用通过 HID Feature Report 发送连接和设备状态查询，不修改 DPI、灯光、按键或固件。协议参考 [BatteryHub 的 S9 系列公开说明](https://github.com/krisgfx9/Wireless-Device-Battery-Monitor/blob/v1.1.5/docs/eweadn.md)。面板里的 S9 Pro 赤焰红产品图来自 E HUB 的透明 AVIF，相关图像权利归原权利人所有。程序未做代码签名。
 
-偏好设置只在主动调整时保存在 `HKCU\Software\MouseCell`。开机启动只操作 `HKCU\Software\Microsoft\Windows\CurrentVersion\Run` 下的 MouseCell 值。UI 线程没有文本框，跳过本进程该线程的输入法初始化，以减少后台内存。
+偏好设置只在主动调整时保存在 `HKCU\Software\MouseCell`。开启“开机启动”后，MouseCell 会在当前用户的“启动”文件夹里创建 `MouseCell.lnk`，登录 Windows 时静默运行。旧版用户可关闭再开启一次完成迁移。如果显示“Windows 已禁用”，请在系统设置的“应用 → 启动”中检查 MouseCell。UI 线程没有文本框，跳过本进程该线程的输入法初始化，以减少后台内存。

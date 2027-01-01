@@ -12,6 +12,7 @@
 #include <math.h>
 #include <dwmapi.h>
 #include <shellapi.h>
+#include <shlobj.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <wchar.h>
@@ -163,12 +164,11 @@ static BOOL busy, installed, pending, menuOpen;
 static UINT taskbarCreated;
 static SYSTEMTIME sampled;
 static int hover, focusSetting;
-static BOOL settingsOpen, fromDetails, startEnabled;
+static BOOL settingsOpen, fromDetails;
 static DWORD preferredMode = 2;
 static POINT cardAnchor;
 static ULONGLONG lastTick;
-static const WCHAR key[] = L"Software\\MouseCell",
-                   runKey[] = L"Software\\Microsoft\\Windows\\CurrentVersion\\Run";
+static const WCHAR key[] = L"Software\\MouseCell";
 static const WCHAR cls[] = L"MouseCell_S9Pro_Test_v1", panelCls[] = L"MouseCell_S9Panel";
 static const int intervals[] = {30, 60, 180};
 static DWORD glassTheme = 1;
@@ -190,24 +190,8 @@ static void save(const WCHAR *name, DWORD data) {
         MessageBoxW(window, L"本次调整已生效，但无法保存设置。", L"MouseCell", MB_ICONWARNING);
 }
 
-static BOOL autorun(BOOL toggle) {
-    WCHAR value[MAX_PATH + 10], file[MAX_PATH + 1], cmd[MAX_PATH + 10];
-    DWORD size = sizeof value;
-    if (!GetModuleFileNameW(NULL, file, MAX_PATH))
-        return FALSE;
-    swprintf(cmd, MAX_PATH + 10, L"\"%ls\"", file);
-    BOOL enabled = RegGetValueW(HKEY_CURRENT_USER, runKey, L"MouseCell", RRF_RT_REG_SZ, NULL, value, &size) ==
-                       ERROR_SUCCESS &&
-                   !lstrcmpiW(value, cmd);
-    if (toggle) {
-        LONG status = enabled ? RegDeleteKeyValueW(HKEY_CURRENT_USER, runKey, L"MouseCell")
-                              : RegSetKeyValueW(HKEY_CURRENT_USER, runKey, L"MouseCell", REG_SZ, cmd,
-                                                (lstrlenW(cmd) + 1) * sizeof(WCHAR));
-        if (status != ERROR_SUCCESS)
-            MessageBoxW(window, L"无法修改开机启动选项。", L"MouseCell", MB_ICONWARNING);
-    }
-    return enabled;
-}
+#include "startup.h"
+static StartupState startup;
 
 static BOOL light_theme(BOOL app) {
     DWORD light = app, size = sizeof light;
@@ -460,7 +444,7 @@ static void change_setting(int choice, POINT pt) {
             if (settingsOpen)
                 return;
             fromDetails = card && IsWindowVisible(card);
-            startEnabled = autorun(FALSE);
+            startup = startup_state();
             settingsOpen = TRUE;
             show_card(fromDetails ? cardAnchor : pt);
             return;
@@ -484,10 +468,13 @@ static void change_setting(int choice, POINT pt) {
             fullAlert = !fullAlert;
             save(L"Full", fullAlert);
             break;
-        case CMD_START:
-            autorun(TRUE);
-            startEnabled = autorun(FALSE);
+        case CMD_START: {
+            BOOL ok = set_startup(!startup_enabled(startup));
+            startup = startup_state();
+            if (!ok)
+                MessageBoxW(window, startup_error(startup), L"MouseCell", MB_ICONWARNING);
             break;
+        }
         case CMD_NUM:
         case CMD_PIC:
         case CMD_RING:
@@ -856,13 +843,17 @@ static LRESULT CALLBACK handler(HWND hwnd, UINT msg, WPARAM wp, LPARAM lp) {
 int WINAPI wWinMain(HINSTANCE instance, HINSTANCE previous, LPWSTR args, int show) {
     (void)previous;
     (void)show;
+    if (!wcscmp(args, L"--enable-startup"))
+        return set_startup(TRUE) ? 0 : 1;
+    if (!wcscmp(args, L"--disable-startup"))
+        return set_startup(FALSE) ? 0 : 1;
     BOOL quit = !wcscmp(args, L"--quit");
     HANDLE lock = CreateMutexW(NULL, FALSE, L"Local\\MouseCell_S9Pro_Test_v1");
     if (!lock)
         return 1;
     if (quit || GetLastError() == ERROR_ALREADY_EXISTS) {
         HWND existing = FindWindowW(cls, NULL);
-        if (existing)
+        if (existing && wcscmp(args, L"--startup"))
             PostMessageW(existing, quit ? WM_CLOSE : WM_SHOWCARD, 0, 0);
         return 0;
     }

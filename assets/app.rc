@@ -2,8 +2,8 @@
 1 ICON "app.ico"
 101 RCDATA "S9Pro-red.bgra"
 1 VERSIONINFO
- FILEVERSION 0,6,2,0
- PRODUCTVERSION 0,6,2,0
+ FILEVERSION 0,6,3,0
+ PRODUCTVERSION 0,6,3,0
  FILEOS 0x40004
  FILETYPE 1
 BEGIN
@@ -12,9 +12,9 @@ BEGIN
   BLOCK "040904B0"
   BEGIN
    VALUE "FileDescription", "MouseCell - S9 Pro Battery Monitor\0"
-   VALUE "FileVersion", "0.6.2\0"
+   VALUE "FileVersion", "0.6.3\0"
    VALUE "ProductName", "MouseCell\0"
-   VALUE "ProductVersion", "0.6.2\0"
+   VALUE "ProductVersion", "0.6.3\0"
    VALUE "OriginalFilename", "MouseCell.exe\0"
   END
  END

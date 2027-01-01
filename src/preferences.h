@@ -56,7 +56,7 @@ static BOOL preference_selected(int cmd) {
         case CMD_FULL:
             return fullAlert;
         case CMD_START:
-            return startEnabled;
+            return startup_enabled(startup);
         default:
             return FALSE;
     }
@@ -145,7 +145,9 @@ static void paint_settings(Surface s, BOOL dark, int hot, int focus) {
             pref_box(s, 16, y - 17, 306, 34, 10, highlight);
         label(s, r->title, 25, y, 14, FALSE, FALSE, enabled ? ink : muted);
         if (r->count == 1) {
-            if (r->option[0])
+            if (first == CMD_START)
+                label(s, startup_hint(startup), 106, y, 12, FALSE, FALSE, muted);
+            else if (r->option[0])
                 label(s, r->option[0], 106, y, 12, FALSE, TRUE, muted);
             BOOL on = preference_selected(first);
             pref_box(s, 277, y - 10, 36, 20, 10, on ? active : off);

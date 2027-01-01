@@ -14,7 +14,7 @@ try {
     }
     New-Item -ItemType Directory -Path build -Force | Out-Null
     $flags = @('-std=c11','-O2','-Wall','-Wextra','-Werror','-Isrc')
-    $libs = @('-lhid','-lcfgmgr32','-lgdi32','-lshell32','-ladvapi32','-ldwmapi','-limm32')
+    $libs = @('-lhid','-lcfgmgr32','-lgdi32','-lshell32','-ladvapi32','-ldwmapi','-limm32','-lole32','-luuid')
     windres -c 65001 -I assets -i assets/app.rc -O coff -o $object
     if ($LASTEXITCODE -ne 0) { throw 'Resource build failed.' }
 
@@ -22,7 +22,7 @@ try {
     if ($LASTEXITCODE -ne 0) { throw "Cannot build $Output. Check the path and close any running copy of the target." }
 
     if ($Test) {
-        foreach ($name in 'transport_tests', 'tests', 'charge_replay') {
+        foreach ($name in 'startup_tests', 'transport_tests', 'tests', 'charge_replay') {
             $exe = ".\build\$name.exe"
             gcc @flags "tests/$name.c" $object -o $exe @libs
             if ($LASTEXITCODE -ne 0) { throw "Cannot build $name." }
